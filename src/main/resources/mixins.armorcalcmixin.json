@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.junction.armorcalc.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.armorcalcmixin.refmap.json",
+  "mixins": [
+    "MixinEntityLivingBase",
+    "MixinEntityPlayer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
