@@ -64,10 +64,13 @@ public abstract class MixinEntityLivingBase extends Entity {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/EntityLivingBase;applyArmorCalculations(Lnet/minecraft/util/DamageSource;F)F"))
     protected float redirectApplyArmorCalc(EntityLivingBase self, DamageSource source, float damage) {
+        // Must come first: applyPotionDamageCalculations passes unblockable damage
+        // (burning, poison, fall, drowning, void...) through as-is, so returning the
+        // sentinel here would reduce it to effectively zero.
+        if (source.isUnblockable()) return damage;
         if (ArmorConfig.formulaMode != ArmorConfig.FormulaMode.VANILLA) {
             return Float.MIN_VALUE;
         }
-        if (source.isUnblockable()) return damage;
         int armor = self.getTotalArmorValue();
         return damage * (25 - armor) / 25.0f;
     }
